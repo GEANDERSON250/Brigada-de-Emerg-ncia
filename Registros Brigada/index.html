@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Simulado - Brigada</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/docx@8.0.0/build/index.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <img src="assets/imagens/logo-brigada.png" alt="Logo Brigada" class="logo-img">
+                <h3>Registros Brigada</h3>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <i class="bi bi-house-door"></i>
+                            <span>Módulos</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="index.html">
+                            <i class="bi bi-fire"></i>
+                            <span>Registrar Simulado</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="historico-simulados.html">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Histórico de Simulados</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="quadro-brigadistas.html">
+                            <i class="bi bi-people-fill"></i>
+                            <span>Quadro de Brigadistas</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <button id="menu-btn" type="button" aria-label="Alternar menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="user">
+                    <span id="currentDate"></span>
+                </div>
+            </header>
+
+            <section class="page-title">
+                <h1>Registrar Simulado</h1>
+                <p>Cadastre os detalhes do simulado de brigada com o mesmo padrão visual do sistema de referência.</p>
+            </section>
+
+            <section class="cards">
+                <div class="card-dashboard">
+                    <div>
+                        <h2 id="simuladosHoje">0</h2>
+                        <span>Simulados Hoje</span>
+                    </div>
+                    <i class="bi bi-broadcast"></i>
+                </div>
+                <div class="card-dashboard">
+                    <div>
+                        <h2 id="totalRegistros">0</h2>
+                        <span>Total Registrado</span>
+                    </div>
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+                <div class="card-dashboard">
+                    <div>
+                        <h2 id="statusGeral">Em dia</h2>
+                        <span>Status da Brigada</span>
+                    </div>
+                    <i class="bi bi-shield-check"></i>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="panel panel-form">
+                    <h3>Dados do Simulado</h3>
+                    <form id="simuladoForm" class="mt-3">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Unidade</label>
+                                <input id="unidade" class="form-control" placeholder="Ex.: Unidade Central" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Data</label>
+                                <input id="data" type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Hora Inicial (24h)</label>
+                                <input id="horaInicial" type="time" class="form-control" lang="pt-BR">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Hora Final (24h)</label>
+                                <input id="horaFinal" type="time" class="form-control" lang="pt-BR">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Período</label>
+                                <select id="turno" class="form-control" required>
+                                    <option value="">Selecione</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="ADM">ADM</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tipo</label>
+                                <select id="tipoSimulado" class="form-control" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Simulado">Simulado</option>
+                                    <option value="Emergência Real">Emergência Real</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Local</label>
+                                <input id="local" class="form-control" placeholder="Ex.: Pátio principal" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Responsável</label>
+                                <input id="responsavel" class="form-control" placeholder="Nome do líder" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Participantes</label>
+                                <input id="participantes" type="number" class="form-control" min="1" placeholder="Nº de envolvidos" required>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">1 - Descrição e local da emergência / simulado</h4>
+                            <textarea id="descricaoLocal" class="form-control mt-2" rows="3" placeholder="Descreva o cenário e o local"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">2 - Descrição detalhada horária das ocorrências por evento</h4>
+                            <textarea id="descricaoHorario" class="form-control mt-2" rows="3" placeholder="Descreva os eventos por horário"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">3 - Quantidade de homens e equipamentos empregados</h4>
+                            <textarea id="homensEquipamentos" class="form-control mt-2" rows="3" placeholder="Informe a quantidade de pessoas e os equipamentos utilizados"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">4 - Tempo gasto para extinguir a emergência</h4>
+                            <textarea id="tempoExtincao" class="form-control mt-2" rows="2" placeholder="Informe o tempo de combate/extinção"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">5 - Oportunidades de melhoria</h4>
+                            <textarea id="oportunidadesMelhoria" class="form-control mt-2" rows="3" placeholder="Liste os pontos a melhorar"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">6 - Causa provável da emergência</h4>
+                            <textarea id="causaProvavel" class="form-control mt-2" rows="3" placeholder="Descreva a causa provável"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">7 - Análise da eficácia do plano de emergência e pontos positivos</h4>
+                            <textarea id="analiseEficacia" class="form-control mt-2" rows="3" placeholder="Descreva a análise e pontos positivos"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">8 - Sugestões para guarda das sobras aproveitáveis e segurança do prédio/setor</h4>
+                            <textarea id="sugestoesSeguranca" class="form-control mt-2" rows="3" placeholder="Informe as sugestões"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">9 - Dimensão do impacto ambiental</h4>
+                            <textarea id="impactoAmbiental" class="form-control mt-2" rows="3" placeholder="Descreva o impacto ambiental"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">10 - Volume de resíduo gerado</h4>
+                            <textarea id="residuosGerados" class="form-control mt-2" rows="3" placeholder="Informe o volume de resíduos"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">11 - Plano de ação</h4>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>O quê?</th>
+                                            <th>Como?</th>
+                                            <th>Quem?</th>
+                                            <th>Quando?</th>
+                                            <th>RA Nº</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><textarea class="form-control" rows="3" id="planoOque"></textarea></td>
+                                            <td><textarea class="form-control" rows="3" id="planoComo"></textarea></td>
+                                            <td><textarea class="form-control" rows="3" id="planoQuem"></textarea></td>
+                                            <td><input type="date" class="form-control" id="planoQuando"></td>
+                                            <td><textarea class="form-control" rows="3" id="planoRa"></textarea></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">12 - Equipe envolvida / assinatura dos participantes</h4>
+                            <textarea id="equipeEnvolvida" class="form-control mt-2" rows="4" placeholder="Liste a equipe envolvida e assinaturas"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">13 - Este relatório foi divulgado para os colaboradores?</h4>
+                            <textarea id="divulgacao" class="form-control mt-2" rows="2" placeholder="Informe se foi divulgado via murais, CIPAA ou e-mails"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">14 - Registros fotográficos</h4>
+                            <textarea id="registrosFotograficos" class="form-control mt-2" rows="3" placeholder="Descreva ou relate os registros fotográficos"></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">Fotos anexadas</h4>
+                            <input class="form-control mt-2" type="file" id="fotosAnexas" accept="image/*" multiple>
+                            <div id="fotosPreview" class="foto-preview mt-3"></div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="small-title">Checklist de Avaliação</h4>
+                            <div class="row g-2 mt-2">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="respAlarmes">
+                                        <label class="form-check-label" for="respAlarmes">Alarmes acionados corretamente</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="respEvacuacao">
+                                        <label class="form-check-label" for="respEvacuacao">Evacuação organizada</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="respComunicao">
+                                        <label class="form-check-label" for="respComunicao">Comunicação efetiva</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="respPrimeirosSocorros">
+                                        <label class="form-check-label" for="respPrimeirosSocorros">Primeiros socorros realizados</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions mt-4">
+                            <button type="button" class="btn btn-outline-secondary" id="btnPdf">Exportar PDF</button>
+                            <button type="button" class="btn btn-outline-primary" id="btnWord">Exportar Word</button>
+                            <button type="button" class="btn btn-secondary" id="btnLimpar">Limpar</button>
+                            <button type="submit" class="btn btn-primary">Salvar Simulado</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Resumo da Brigada</h3>
+                    <ul class="summary-list">
+                        <li><strong>Último simulado:</strong> <span id="ultimoSimulado">Ainda não registrado</span></li>
+                        <li><strong>Responsável do turno:</strong> <span id="responsavelResumo">-</span></li>
+                        <li><strong>Checklist:</strong> <span id="checklistResumo">Nenhum item marcado</span></li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="assets/ui.js"></script>
+    <script>
+        const form = document.getElementById('simuladoForm');
+        const resumo = {
+            ultimo: document.getElementById('ultimoSimulado'),
+            responsavel: document.getElementById('responsavelResumo'),
+            checklist: document.getElementById('checklistResumo')
+        };
+        const fotosInput = document.getElementById('fotosAnexas');
+        const fotosPreview = document.getElementById('fotosPreview');
+        let fotosAnexadas = [];
+
+        const storageKey = 'brigada-simulados';
+
+        const renderResumo = () => {
+            const registros = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            document.getElementById('simuladosHoje').textContent = registros.length;
+            document.getElementById('totalRegistros').textContent = registros.length;
+            document.getElementById('statusGeral').textContent = registros.length > 0 ? 'Ativo' : 'Em dia';
+
+            if (registros.length) {
+                const ultimo = registros[registros.length - 1];
+                resumo.ultimo.textContent = ultimo.data || 'Sem data';
+                resumo.responsavel.textContent = ultimo.responsavel || '-';
+                const checklist = [
+                    ultimo.alarmes ? 'Alarmes' : null,
+                    ultimo.evacuacao ? 'Evacuação' : null,
+                    ultimo.comunicacao ? 'Comunicação' : null,
+                    ultimo.primeirosSocorros ? 'Primeiros socorros' : null
+                ].filter(Boolean);
+                resumo.checklist.textContent = checklist.length ? checklist.join(', ') : 'Nenhum item marcado';
+            } else {
+                resumo.ultimo.textContent = 'Ainda não registrado';
+                resumo.responsavel.textContent = '-';
+                resumo.checklist.textContent = 'Nenhum item marcado';
+            }
+        };
+
+        const converterPara24h = (horaInput) => {
+            if (!horaInput) return '';
+            
+            // Se já está em formato 24h (HH:mm), retorna como está
+            if (/^\d{2}:\d{2}$/.test(horaInput)) {
+                return horaInput;
+            }
+            
+            // Se tiver AM/PM, converte
+            const partes = horaInput.match(/(\d{1,2}):(\d{2})\s?(AM|PM)?/i);
+            if (partes) {
+                let horas = parseInt(partes[1], 10);
+                const minutos = partes[2];
+                const periodo = partes[3]?.toUpperCase();
+                
+                if (periodo === 'PM' && horas !== 12) {
+                    horas += 12;
+                } else if (periodo === 'AM' && horas === 12) {
+                    horas = 0;
+                }
+                
+                return `${String(horas).padStart(2, '0')}:${minutos}`;
+            }
+            
+            return horaInput;
+        };
+
+        const readFilesAsDataUrls = async (files) => {
+            const promises = Array.from(files).map((file) => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve({ name: file.name, dataUrl: reader.result });
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            }));
+            return Promise.all(promises);
+        };
+
+        const renderFotosPreview = () => {
+            if (!fotosPreview) return;
+            if (!fotosAnexadas.length) {
+                fotosPreview.innerHTML = '<p class="text-muted">Nenhuma foto anexada ainda.</p>';
+                return;
+            }
+
+            fotosPreview.innerHTML = fotosAnexadas.map((foto, index) => `
+                <div class="foto-item">
+                    <img src="${foto.dataUrl}" alt="${foto.name}">
+                    <div class="foto-meta">
+                        <span>${foto.name}</span>
+                        <button type="button" class="btn-remove-foto" data-index="${index}">Remover</button>
+                    </div>
+                </div>
+            `).join('');
+
+            fotosPreview.querySelectorAll('.btn-remove-foto').forEach((button) => {
+                button.addEventListener('click', () => {
+                    fotosAnexadas.splice(Number(button.dataset.index), 1);
+                    renderFotosPreview();
+                });
+            });
+        };
+
+        const getFormValues = () => ({
+            unidade: document.getElementById('unidade').value,
+            data: document.getElementById('data').value,
+            horaInicial: converterPara24h(document.getElementById('horaInicial').value),
+            horaFinal: converterPara24h(document.getElementById('horaFinal').value),
+            horaFinal: document.getElementById('horaFinal').value,
+            turno: document.getElementById('turno').value,
+            tipoSimulado: document.getElementById('tipoSimulado').value,
+            local: document.getElementById('local').value,
+            responsavel: document.getElementById('responsavel').value,
+            participantes: document.getElementById('participantes').value,
+            descricaoLocal: document.getElementById('descricaoLocal').value,
+            descricaoHorario: document.getElementById('descricaoHorario').value,
+            homensEquipamentos: document.getElementById('homensEquipamentos').value,
+            tempoExtincao: document.getElementById('tempoExtincao').value,
+            oportunidadesMelhoria: document.getElementById('oportunidadesMelhoria').value,
+            causaProvavel: document.getElementById('causaProvavel').value,
+            analiseEficacia: document.getElementById('analiseEficacia').value,
+            sugestoesSeguranca: document.getElementById('sugestoesSeguranca').value,
+            impactoAmbiental: document.getElementById('impactoAmbiental').value,
+            residuosGerados: document.getElementById('residuosGerados').value,
+            planoAcao: {
+                oQue: document.getElementById('planoOque').value,
+                como: document.getElementById('planoComo').value,
+                quem: document.getElementById('planoQuem').value,
+                quando: document.getElementById('planoQuando').value,
+                ra: document.getElementById('planoRa').value
+            },
+            equipeEnvolvida: document.getElementById('equipeEnvolvida').value,
+            divulgacao: document.getElementById('divulgacao').value,
+            registrosFotograficos: document.getElementById('registrosFotograficos').value,
+            fotos: fotosAnexadas,
+            alarmes: document.getElementById('respAlarmes').checked,
+            evacuacao: document.getElementById('respEvacuacao').checked,
+            comunicacao: document.getElementById('respComunicao').checked,
+            primeirosSocorros: document.getElementById('respPrimeirosSocorros').checked
+        });
+
+        const formatValue = (value) => (value && String(value).trim()) ? String(value).trim() : 'Não informado';
+
+        const buildExportLines = (dados) => {
+            const linhas = [];
+            linhas.push('RELATÓRIO DE SIMULADO / EMERGÊNCIA');
+            linhas.push(`Unidade: ${formatValue(dados.unidade)}`);
+            linhas.push(`Data: ${formatValue(dados.data)}`);
+            linhas.push(`Hora inicial: ${formatValue(dados.horaInicial)}`);
+            linhas.push(`Hora final: ${formatValue(dados.horaFinal)}`);
+            linhas.push(`Tipo: ${formatValue(dados.tipoSimulado)}`);
+            linhas.push(`Local: ${formatValue(dados.local)}`);
+            linhas.push(`Responsável: ${formatValue(dados.responsavel)}`);
+            linhas.push(`Participantes: ${formatValue(dados.participantes)}`);
+            linhas.push(`Descrição e local: ${formatValue(dados.descricaoLocal)}`);
+            linhas.push(`Descrição horária: ${formatValue(dados.descricaoHorario)}`);
+            linhas.push(`Homens e equipamentos: ${formatValue(dados.homensEquipamentos)}`);
+            linhas.push(`Tempo para extinção: ${formatValue(dados.tempoExtincao)}`);
+            linhas.push(`Oportunidades de melhoria: ${formatValue(dados.oportunidadesMelhoria)}`);
+            linhas.push(`Causa provável: ${formatValue(dados.causaProvavel)}`);
+            linhas.push(`Análise da eficácia: ${formatValue(dados.analiseEficacia)}`);
+            linhas.push(`Sugestões de segurança: ${formatValue(dados.sugestoesSeguranca)}`);
+            linhas.push(`Impacto ambiental: ${formatValue(dados.impactoAmbiental)}`);
+            linhas.push(`Volume de resíduos: ${formatValue(dados.residuosGerados)}`);
+            linhas.push(`Plano de ação: ${formatValue(dados.planoAcao?.oQue)}`);
+            linhas.push(`Equipe envolvida: ${formatValue(dados.equipeEnvolvida)}`);
+            linhas.push(`Divulgação: ${formatValue(dados.divulgacao)}`);
+            linhas.push(`Registros fotográficos: ${formatValue(dados.registrosFotograficos)}`);
+            linhas.push(`Fotos anexadas: ${dados.fotos?.length ? dados.fotos.map((foto) => foto.name).join(', ') : 'Nenhuma'}`);
+            return linhas;
+        };
+
+        const drawFooter = (doc) => {
+            const pageHeight = doc.internal.pageSize.height;
+            doc.setFontSize(8);
+            doc.setTextColor(120);
+            doc.text('Documento do Sistema de Gestão Integrada', 40, pageHeight - 30);
+            doc.text('ROCHAMAR', 555, pageHeight - 30, { align: 'right' });
+        };
+
+        const loadImageDataUrl = async (src) => {
+            const response = await fetch(src);
+            if (!response.ok) {
+                throw new Error(`Falha ao carregar imagem: ${response.status}`);
+            }
+            const blob = await response.blob();
+            return await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        };
+
+        const exportarPdf = async () => {
+            const { jsPDF } = window.jspdf;
+            const dados = getFormValues();
+            const doc = new jsPDF({ orientation: 'p', unit: 'pt', format: 'a4' });
+
+            const pageWidth = doc.internal.pageSize.width;
+            const pageHeight = doc.internal.pageSize.height;
+            const margin = 40;
+            let y = margin;
+            let qrDataUrl = null;
+
+            try {
+                qrDataUrl = await loadImageDataUrl('assets/imagens/qrcode.jpeg');
+            } catch (err) {
+                qrDataUrl = null;
+            }
+
+            const drawHeader = () => {
+                const headerHeight = 90;
+                const headerY = y;
+                doc.setFillColor(255, 255, 255);
+                doc.rect(margin, headerY, pageWidth - margin * 2, headerHeight, 'F');
+
+                const rightBoxWidth = 170;
+                const leftBoxWidth = pageWidth - margin * 2 - rightBoxWidth;
+                const rightBoxX = margin + leftBoxWidth;
+                const rightBoxHeight = headerHeight;
+                const midLineX = rightBoxX;
+                const rowHeight = rightBoxHeight / 2;
+
+                doc.setLineWidth(0.8);
+                doc.setDrawColor(120);
+                doc.rect(margin, headerY, pageWidth - margin * 2, headerHeight, 'S');
+                doc.line(midLineX, headerY, midLineX, headerY + headerHeight);
+                doc.line(rightBoxX, headerY + rowHeight, pageWidth - margin, headerY + rowHeight);
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(18);
+                doc.setTextColor(20);
+                doc.text('Relatório de Emergência e Simulado de SMS', margin + 12, headerY + 32, { maxWidth: leftBoxWidth - 20 });
+
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(0);
+                doc.text('Identificação', rightBoxX + 8, headerY + 24);
+                doc.setFont('helvetica', 'normal');
+                doc.text('FOR-000231', pageWidth - margin - 8, headerY + 24, { align: 'right' });
+
+                doc.setFont('helvetica', 'bold');
+                doc.text('Versão', rightBoxX + 8, headerY + rowHeight + 24);
+                doc.setFont('helvetica', 'normal');
+                doc.text('4.00', pageWidth - margin - 8, headerY + rowHeight + 24, { align: 'right' });
+
+                const qrSize = 40;
+                const qrX = pageWidth - margin - qrSize - 8;
+                const qrY = headerY + rowHeight + 8;
+                if (qrDataUrl) {
+                    doc.addImage(qrDataUrl, 'PNG', qrX, qrY, qrSize, qrSize);
+                } else {
+                    doc.setDrawColor(180);
+                    doc.rect(qrX, qrY, qrSize, qrSize, 'S');
+                    doc.setLineWidth(0.7);
+                    doc.line(qrX + 6, qrY + 6, qrX + qrSize - 6, qrY + qrSize - 6);
+                    doc.line(qrX + 6, qrY + qrSize - 6, qrX + qrSize - 6, qrY + 6);
+                }
+
+                doc.setLineWidth(0.8);
+                doc.setDrawColor(180);
+                doc.line(margin, headerY + headerHeight, pageWidth - margin, headerY + headerHeight);
+                y += headerHeight + 20;
+                doc.setTextColor(0);
+            };
+
+            const drawFooter = () => {
+                doc.setFontSize(20);
+                doc.setTextColor(240);
+                doc.text('Uso Interno', margin + 10, pageHeight - 80);
+
+                doc.setFontSize(8);
+                doc.setTextColor(120);
+                doc.setLineWidth(0.4);
+                doc.line(margin, pageHeight - 45, pageWidth - margin, pageHeight - 45);
+                doc.text('Documento do Sistema de Gestão Integrada', margin, pageHeight - 28);
+                doc.text('ROCHAMAR', pageWidth - margin, pageHeight - 28, { align: 'right' });
+                doc.setTextColor(0);
+            };
+
+            const pageBreak = () => {
+                drawFooter();
+                doc.addPage();
+                y = margin;
+                drawHeader();
+            };
+
+            const checkPage = (height) => {
+                if (y + height > pageHeight - 80) {
+                    pageBreak();
+                }
+            };
+
+            const drawLabelRow = (label, value, x, w) => {
+                const text = formatValue(value);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9);
+                doc.text(label, x, y);
+                doc.setFont('helvetica', 'normal');
+                doc.text(text, x, y + 12, { maxWidth: w });
+            };
+
+            const drawSection = (index, title, value) => {
+                const sectionTitle = `${index} - ${title}`;
+                const content = formatValue(value);
+                checkPage(80);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text(sectionTitle, margin, y);
+                y += 14;
+                doc.setLineWidth(0.5);
+                doc.rect(margin, y, pageWidth - margin * 2, 60, 'S');
+                const splitText = doc.splitTextToSize(content, pageWidth - margin * 2 - 10);
+                let textY = y + 16;
+                splitText.forEach((line) => {
+                    if (textY > pageHeight - 80) {
+                        pageBreak();
+                        doc.setLineWidth(0.5);
+                        doc.rect(margin, y, pageWidth - margin * 2, 60, 'S');
+                        textY = y + 16;
+                    }
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(9);
+                    doc.text(line, margin + 5, textY);
+                    textY += 12;
+                });
+                y += 74;
+            };
+
+            const drawTable = (title, headers, rows) => {
+                checkPage(160);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text(title, margin, y);
+                y += 16;
+                const colWidths = [110, 110, 110, 90, 90];
+                const rowHeight = 18;
+                const cols = [margin, margin + colWidths[0], margin + colWidths[0] + colWidths[1], margin + colWidths[0] + colWidths[1] + colWidths[2], margin + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3]];
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9);
+                headers.forEach((header, index) => {
+                    doc.text(header, cols[index] + 2, y);
+                });
+                y += rowHeight;
+                doc.setLineWidth(0.5);
+                for (let i = 0; i < rows; i += 1) {
+                    if (y > pageHeight - 80) {
+                        pageBreak();
+                        y += 0;
+                    }
+                    doc.rect(margin, y - rowHeight + 4, colWidths.reduce((sum, w) => sum + w, 0), rowHeight, 'S');
+                    let cellX = margin;
+                    colWidths.forEach((width) => {
+                        doc.line(cellX + width, y - rowHeight + 4, cellX + width, y + 4);
+                        cellX += width;
+                    });
+                    y += rowHeight;
+                }
+                y += 8;
+            };
+
+            drawHeader();
+            const boxTop = y;
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            drawLabelRow('Unidade:', dados.unidade, margin, 150);
+            drawLabelRow('Data:', dados.data, margin + 190, 80);
+            drawLabelRow('Hora Inicial:', dados.horaInicial, margin + 280, 80);
+            drawLabelRow('Hora Final:', dados.horaFinal, margin + 365, 80);
+            drawLabelRow('Tipo:', dados.tipoSimulado, margin + 460, 100);
+            y += 30;
+            doc.setLineWidth(0.8);
+            doc.line(margin, y - 10, pageWidth - margin, y - 10);
+            y += 10;
+
+            drawSection(1, 'Descrição e local da Emergência / Simulado.', dados.descricaoLocal);
+            drawSection(2, 'Descrição detalhada horária das ocorrências por evento.', dados.descricaoHorario);
+            drawSection(3, 'Quantidade de homens e equipamentos empregados.', dados.homensEquipamentos);
+            drawSection(4, 'Tempo gasto para extinguir a Emergência.', dados.tempoExtincao);
+            drawSection(5, 'Oportunidades de melhoria.', dados.oportunidadesMelhoria);
+            drawSection(6, 'Causa provável da Emergência.', dados.causaProvavel);
+            drawSection(7, 'Análise da eficácia do Plano de Emergência e das equipes envolvidas / Pontos positivos.', dados.analiseEficacia);
+            drawSection(8, 'Sugestões para guarda das sobras aproveitáveis e segurança do prédio ou setor sinistrado.', dados.sugestoesSeguranca);
+            drawSection(9, 'Dimensão do impacto ambiental.', dados.impactoAmbiental);
+            drawSection(10, 'Volume de resíduo gerado.', dados.residuosGerados);
+            drawTable('11 - Plano de ação', ['O quê?', 'Como?', 'Quem?', 'Quando?', 'RA Nº'], 4);
+            drawSection(12, 'Equipe envolvida / Assinatura dos participantes.', dados.equipeEnvolvida);
+            drawSection(13, 'Este relatório foi divulgado para os colaboradores através dos murais, CIPAA e e-mails?', dados.divulgacao);
+            drawSection(14, 'Registros fotográficos.', dados.registrosFotograficos);
+
+            drawFooter();
+            doc.save(`relatorio-simulado-${Date.now()}.pdf`);
+        };
+
+        const exportarWord = () => {
+            const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType } = window.docx;
+            const dados = getFormValues();
+            const header = new Paragraph({
+                children: [
+                    new TextRun({ text: 'Relatório de Emergência e Simulado de SMS', bold: true, size: 28 }),
+                ],
+                alignment: AlignmentType.CENTER
+            });
+            const identification = new Paragraph({
+                children: [new TextRun({ text: 'Identificação: FOR-000231      Versão: 4.00', size: 18 })],
+                alignment: AlignmentType.CENTER
+            });
+            const infoTable = new Table({
+                rows: [
+                    new TableRow({ children: [
+                        new TableCell({ width: { size: 2500, type: WidthType.DXA }, children: [new Paragraph({ children: [new TextRun({ text: 'Unidade:', bold: true, size: 20 })] }), new Paragraph({ text: formatValue(dados.unidade), size: 20 })] }),
+                        new TableCell({ width: { size: 1500, type: WidthType.DXA }, children: [new Paragraph({ children: [new TextRun({ text: 'Data:', bold: true, size: 20 })] }), new Paragraph({ text: formatValue(dados.data), size: 20 })] }),
+                    ]}),
+                    new TableRow({ children: [
+                        new TableCell({ width: { size: 1500, type: WidthType.DXA }, children: [new Paragraph({ children: [new TextRun({ text: 'Hora Inicial:', bold: true, size: 20 })] }), new Paragraph({ text: formatValue(dados.horaInicial), size: 20 })] }),
+                        new TableCell({ width: { size: 1500, type: WidthType.DXA }, children: [new Paragraph({ children: [new TextRun({ text: 'Hora Final:', bold: true, size: 20 })] }), new Paragraph({ text: formatValue(dados.horaFinal), size: 20 })] }),
+                        new TableCell({ width: { size: 1500, type: WidthType.DXA }, children: [new Paragraph({ children: [new TextRun({ text: 'Tipo:', bold: true, size: 20 })] }), new Paragraph({ text: formatValue(dados.tipoSimulado), size: 20 })] }),
+                    ]})
+                ]
+            });
+
+            const makeParagraph = (title, text) => new Paragraph({ children: [new TextRun({ text: `${title}\n`, bold: true, size: 20 }), new TextRun({ text: formatValue(text), size: 20 })] });
+            const actionTable = new Table({
+                rows: [
+                    new TableRow({ children: ['O quê?', 'Como?', 'Quem?', 'Quando?', 'RA Nº'].map((label) => new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: label, bold: true, size: 20 })] })] })) }),
+                    ...Array.from({ length: 4 }).map(() => new TableRow({ children: [
+                        new TableCell({ children: [new Paragraph({ text: formatValue(''), size: 20 })] }),
+                        new TableCell({ children: [new Paragraph({ text: '', size: 20 })] }),
+                        new TableCell({ children: [new Paragraph({ text: '', size: 20 })] }),
+                        new TableCell({ children: [new Paragraph({ text: '', size: 20 })] }),
+                        new TableCell({ children: [new Paragraph({ text: '', size: 20 })] })
+                    ]}))
+                ]
+            });
+
+            const doc = new Document({
+                sections: [{
+                    properties: {},
+                    headers: {
+                        default: new Paragraph({ children: [header, identification] })
+                    },
+                    footers: {
+                        default: new Paragraph({ children: [new TextRun({ text: 'Documento do Sistema de Gestão Integrada', size: 18 })] })
+                    },
+                    children: [
+                        infoTable,
+                        makeParagraph('1 - Descrição e local da Emergência / Simulado.', dados.descricaoLocal),
+                        makeParagraph('2 - Descrição detalhada horária das ocorrências por evento.', dados.descricaoHorario),
+                        makeParagraph('3 - Quantidade de homens e equipamentos empregados.', dados.homensEquipamentos),
+                        makeParagraph('4 - Tempo gasto para extinguir a Emergência.', dados.tempoExtincao),
+                        makeParagraph('5 - Oportunidades de melhoria.', dados.oportunidadesMelhoria),
+                        makeParagraph('6 - Causa provável da Emergência.', dados.causaProvavel),
+                        makeParagraph('7 - Análise da eficácia do Plano de Emergência e das equipes envolvidas / Pontos positivos.', dados.analiseEficacia),
+                        makeParagraph('8 - Sugestões para guarda das sobras aproveitáveis e segurança do prédio ou setor sinistrado.', dados.sugestoesSeguranca),
+                        makeParagraph('9 - Dimensão do impacto ambiental.', dados.impactoAmbiental),
+                        makeParagraph('10 - Volume de resíduo gerado.', dados.residuosGerados),
+                        new Paragraph({ text: '11 - Plano de ação', bold: true, size: 20 }),
+                        actionTable,
+                        makeParagraph('12 - Equipe envolvida / Assinatura dos participantes.', dados.equipeEnvolvida),
+                        makeParagraph('13 - Este relatório foi divulgado para os colaboradores através dos murais, CIPAA e e-mails?', dados.divulgacao),
+                        makeParagraph('14 - Registros fotográficos.', dados.registrosFotograficos)
+                    ]
+                }]
+            });
+
+            Packer.toBlob(doc).then((blob) => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `relatorio-simulado-${Date.now()}.docx`;
+                link.click();
+            });
+        };
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const dados = getFormValues();
+
+            const registros = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            registros.push(dados);
+            localStorage.setItem(storageKey, JSON.stringify(registros));
+            renderResumo();
+            form.reset();
+            fotosAnexadas = [];
+            renderFotosPreview();
+            window.alert('Simulado registrado com sucesso!');
+        });
+
+        fotosInput.addEventListener('change', async () => {
+            if (!fotosInput.files?.length) return;
+            const novos = await readFilesAsDataUrls(fotosInput.files);
+            fotosAnexadas = [...fotosAnexadas, ...novos];
+            renderFotosPreview();
+            fotosInput.value = '';
+        });
+
+        document.getElementById('btnLimpar').addEventListener('click', () => {
+            form.reset();
+            fotosAnexadas = [];
+            renderFotosPreview();
+        });
+        document.getElementById('btnPdf').addEventListener('click', exportarPdf);
+        document.getElementById('btnWord').addEventListener('click', exportarWord);
+        renderFotosPreview();
+        renderResumo();
+    </script>
+</body>
+</html>

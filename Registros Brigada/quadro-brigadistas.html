@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadro de Brigadistas - Brigada</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <img src="assets/imagens/logo-brigada.png" alt="Logo Brigada" class="logo-img">
+                <h3>Registros Brigada</h3>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <i class="bi bi-house-door"></i>
+                            <span>Módulos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html">
+                            <i class="bi bi-fire"></i>
+                            <span>Registrar Simulado</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="historico-simulados.html">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Histórico de Simulados</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="quadro-brigadistas.html">
+                            <i class="bi bi-people-fill"></i>
+                            <span>Quadro de Brigadistas</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <button id="menu-btn" type="button" aria-label="Alternar menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="user">
+                    <span id="currentDate"></span>
+                </div>
+            </header>
+
+            <section class="page-title">
+                <h1>Quadro de Brigadistas</h1>
+                <p>Gerencie os colaboradores da brigada de emergência.</p>
+            </section>
+
+            <section class="cards">
+                <div class="card-dashboard">
+                    <div>
+                        <h2 id="totalBrigadistas">0</h2>
+                        <span>Total de Brigadistas</span>
+                    </div>
+                    <i class="bi bi-people"></i>
+                </div>
+                <div class="card-dashboard">
+                    <div>
+                        <h2 id="totalSetores">0</h2>
+                        <span>Setores Representados</span>
+                    </div>
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="card-dashboard">
+                    <div>
+                        <h2 id="totalTurnos">0</h2>
+                        <span>Turnos Ativos</span>
+                    </div>
+                    <i class="bi bi-clock"></i>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="panel panel-form">
+                    <h3>Adicionar Brigadista</h3>
+                    <form id="brigadistaForm" class="mt-3">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nome do Colaborador</label>
+                                <input id="nomeBrigadista" type="text" class="form-control" placeholder="Ex.: João Silva" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Setor</label>
+                                <select id="setorBrigadista" class="form-control" required>
+                                    <option value="">Selecione</option>
+                                    <option>Equipamentos e Manutenção ERG</option>
+                                    <option>Cavaco</option>
+                                    <option>Operação Portuária Carga Geral</option>
+                                    <option>Operação Portuária Celulose</option>
+                                    <option>Operação Portuária Toras</option>
+                                    <option>Solda</option>
+                                    <option>Arquivo</option>
+                                    <option>Planejamento</option>
+                                    <option>Tecnologia de Informações (TI)</option>
+                                    <option>Outros Processos do Porto</option>
+                                    <option>Gerdau</option>
+                                    <option>Segurança</option>
+                                    <option>Saúde</option>
+                                    <option>Meio Ambiente</option>
+                                    <option>Granel</option>
+                                    <option>Fertilizantes</option>
+                                    <option>Rodantes</option>
+                                    <option>Obras e Manutenção</option>
+                                    <option>Equipamentos e Manutenção</option>
+                                    <option>Carga Viva</option>
+                                    <option>Almoxarifado</option>
+                                    <option>Carga de Projeto</option>
+                                    <option>Celulose - (THC)</option>
+                                    <option>Carga Geral (THC)</option>
+                                    <option>Administrativo Porto</option>
+                                    <option>Estufagem de Celulose</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Turno</label>
+                                <select id="turnoBrigadista" class="form-control" required>
+                                    <option value="">Selecione</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="ADM">ADM</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <textarea id="observacoesBrigadista" class="form-control" rows="2" placeholder="Observações (opcional)"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions mt-4">
+                            <button type="button" class="btn btn-secondary" id="btnLimpar">Limpar</button>
+                            <button type="submit" class="btn btn-primary">Adicionar Brigadista</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Filtros</h3>
+                    <div class="row g-2 mt-3">
+                        <div class="col-md-6">
+                            <input type="text" id="filtroNome" class="form-control" placeholder="Filtrar por nome...">
+                        </div>
+                        <div class="col-md-3">
+                            <select id="filtroSetor" class="form-control">
+                                <option value="">Todos os setores</option>                                <option>Equipamentos e Manuten\u00e7\u00e3o ERG</option>
+                                <option>Cavaco</option>
+                                <option>Opera\u00e7\u00e3o Portu\u00e1ria Carga Geral</option>
+                                <option>Opera\u00e7\u00e3o Portu\u00e1ria Celulose</option>
+                                <option>Opera\u00e7\u00e3o Portu\u00e1ria Toras</option>
+                                <option>Solda</option>
+                                <option>Arquivo</option>
+                                <option>Planejamento</option>
+                                <option>Tecnologia de Informa\u00e7\u00f5es (TI)</option>
+                                <option>Outros Processos do Porto</option>
+                                <option>Gerdau</option>
+                                <option>Seguran\u00e7a</option>
+                                <option>Sa\u00fade</option>
+                                <option>Meio Ambiente</option>
+                                <option>Granel</option>
+                                <option>Fertilizantes</option>
+                                <option>Rodantes</option>
+                                <option>Obras e Manuten\u00e7\u00e3o</option>
+                                <option>Equipamentos e Manuten\u00e7\u00e3o</option>
+                                <option>Carga Viva</option>
+                                <option>Almoxarifado</option>
+                                <option>Carga de Projeto</option>
+                                <option>Celulose - (THC)</option>
+                                <option>Carga Geral (THC)</option>
+                                <option>Administrativo Porto</option>
+                                <option>Estufagem de Celulose</option>                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select id="filtroTurno" class="form-control">
+                                <option value="">Todos os turnos</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="ADM">ADM</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="panel">
+                    <h3>Quadro de Brigadistas</h3>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nome</th>
+                                    <th>Setor</th>
+                                    <th>Turno</th>
+                                    <th>Observações</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quadroBrigadistas">
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">Nenhum brigadista cadastrado ainda.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div class="modal fade" id="modalEdicao" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Brigadista</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEdicao">
+                        <div class="mb-3">
+                            <label class="form-label">Nome do Colaborador</label>
+                            <input id="editNome" type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Setor</label>
+                            <select id="editSetor" class="form-control" required>
+                                <option value="">Selecione</option>
+                                <option>Equipamentos e Manutenção ERG</option>
+                                <option>Cavaco</option>
+                                <option>Operação Portuária Carga Geral</option>
+                                <option>Operação Portuária Celulose</option>
+                                <option>Operação Portuária Toras</option>
+                                <option>Solda</option>
+                                <option>Arquivo</option>
+                                <option>Planejamento</option>
+                                <option>Tecnologia de Informações (TI)</option>
+                                <option>Outros Processos do Porto</option>
+                                <option>Gerdau</option>
+                                <option>Segurança</option>
+                                <option>Saúde</option>
+                                <option>Meio Ambiente</option>
+                                <option>Granel</option>
+                                <option>Fertilizantes</option>
+                                <option>Rodantes</option>
+                                <option>Obras e Manutenção</option>
+                                <option>Equipamentos e Manutenção</option>
+                                <option>Carga Viva</option>
+                                <option>Almoxarifado</option>
+                                <option>Carga de Projeto</option>
+                                <option>Celulose - (THC)</option>
+                                <option>Carga Geral (THC)</option>
+                                <option>Administrativo Porto</option>
+                                <option>Estufagem de Celulose</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Turno</label>
+                            <select id="editTurno" class="form-control" required>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="ADM">ADM</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Observações</label>
+                            <textarea id="editObservacoes" class="form-control" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnSalvarEdicao">Salvar Mudanças</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const storageKey = 'brigada-brigadistas';
+        let brigadistasExibindo = [];
+        let indexEditando = -1;
+
+        const carregarBrigadistas = () => {
+            const brigadistas = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            return brigadistas;
+        };
+
+        const salvarBrigadistas = (brigadistas) => {
+            localStorage.setItem(storageKey, JSON.stringify(brigadistas));
+        };
+
+        const atualizarEstatisticas = () => {
+            const brigadistas = carregarBrigadistas();
+            
+            document.getElementById('totalBrigadistas').textContent = brigadistas.length;
+            
+            const setores = new Set(brigadistas.map(b => b.setor));
+            document.getElementById('totalSetores').textContent = setores.size;
+            
+            const turnos = new Set(brigadistas.map(b => b.turno));
+            document.getElementById('totalTurnos').textContent = turnos.size;
+        };
+
+        const renderizarQuadro = (brigadistasFiltrados = null) => {
+            const brigadistas = brigadistasFiltrados || carregarBrigadistas();
+            const container = document.getElementById('quadroBrigadistas');
+            brigadistasExibindo = brigadistas;
+
+            if (brigadistas.length === 0) {
+                container.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Nenhum brigadista encontrado.</td></tr>';
+                return;
+            }
+
+            container.innerHTML = brigadistas.map((brigadista, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${brigadista.nome}</strong></td>
+                    <td><span class="badge bg-info">${brigadista.setor}</span></td>
+                    <td><span class="badge bg-secondary">Turno ${brigadista.turno}</span></td>
+                    <td>${brigadista.observacoes ? `<small>${brigadista.observacoes}</small>` : '<span class="text-muted">-</span>'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="abrirEdicao(${index})">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deletarBrigadista(${index})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        const abrirEdicao = (index) => {
+            indexEditando = index;
+            const brigadista = brigadistasExibindo[index];
+            
+            document.getElementById('editNome').value = brigadista.nome;
+            document.getElementById('editSetor').value = brigadista.setor;
+            document.getElementById('editTurno').value = brigadista.turno;
+            document.getElementById('editObservacoes').value = brigadista.observacoes || '';
+            
+            const modal = new bootstrap.Modal(document.getElementById('modalEdicao'));
+            modal.show();
+        };
+
+        const deletarBrigadista = (index) => {
+            if (confirm('Tem certeza que deseja deletar este brigadista?')) {
+                const brigadistas = carregarBrigadistas();
+                const brigadistaIndex = brigadistas.findIndex(b => 
+                    b.nome === brigadistasExibindo[index].nome && 
+                    b.setor === brigadistasExibindo[index].setor
+                );
+                
+                if (brigadistaIndex > -1) {
+                    brigadistas.splice(brigadistaIndex, 1);
+                    salvarBrigadistas(brigadistas);
+                    atualizarEstatisticas();
+                    filtrarBrigadistas();
+                    alert('Brigadista deletado com sucesso!');
+                }
+            }
+        };
+
+        const filtrarBrigadistas = () => {
+            const brigadistas = carregarBrigadistas();
+            const nome = document.getElementById('filtroNome').value.toLowerCase();
+            const setor = document.getElementById('filtroSetor').value;
+            const turno = document.getElementById('filtroTurno').value;
+
+            const brigadistasFiltrados = brigadistas.filter(brigadista => {
+                const matchNome = !nome || brigadista.nome.toLowerCase().includes(nome);
+                const matchSetor = !setor || brigadista.setor === setor;
+                const matchTurno = !turno || brigadista.turno === turno;
+                return matchNome && matchSetor && matchTurno;
+            });
+
+            renderizarQuadro(brigadistasFiltrados);
+        };
+
+        // Event listeners
+        document.getElementById('brigadistaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const novoBrigadista = {
+                nome: document.getElementById('nomeBrigadista').value,
+                setor: document.getElementById('setorBrigadista').value,
+                turno: document.getElementById('turnoBrigadista').value,
+                observacoes: document.getElementById('observacoesBrigadista').value
+            };
+
+            const brigadistas = carregarBrigadistas();
+            
+            // Verificar duplicatas
+            if (brigadistas.some(b => b.nome.toLowerCase() === novoBrigadista.nome.toLowerCase())) {
+                alert('Este brigadista já foi cadastrado!');
+                return;
+            }
+
+            brigadistas.push(novoBrigadista);
+            salvarBrigadistas(brigadistas);
+            
+            document.getElementById('brigadistaForm').reset();
+            atualizarEstatisticas();
+            filtrarBrigadistas();
+            alert('Brigadista adicionado com sucesso!');
+        });
+
+        document.getElementById('btnLimpar').addEventListener('click', () => {
+            document.getElementById('brigadistaForm').reset();
+        });
+
+        document.getElementById('filtroNome').addEventListener('input', filtrarBrigadistas);
+        document.getElementById('filtroSetor').addEventListener('change', filtrarBrigadistas);
+        document.getElementById('filtroTurno').addEventListener('change', filtrarBrigadistas);
+
+        document.getElementById('btnSalvarEdicao').addEventListener('click', () => {
+            if (indexEditando >= 0) {
+                const brigadistas = carregarBrigadistas();
+                const brigadistaIndex = brigadistas.findIndex(b => 
+                    b.nome === brigadistasExibindo[indexEditando].nome && 
+                    b.setor === brigadistasExibindo[indexEditando].setor
+                );
+                
+                if (brigadistaIndex > -1) {
+                    brigadistas[brigadistaIndex] = {
+                        nome: document.getElementById('editNome').value,
+                        setor: document.getElementById('editSetor').value,
+                        turno: document.getElementById('editTurno').value,
+                        observacoes: document.getElementById('editObservacoes').value
+                    };
+                    
+                    salvarBrigadistas(brigadistas);
+                    
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('modalEdicao'));
+                    modal.hide();
+                    
+                    atualizarEstatisticas();
+                    filtrarBrigadistas();
+                    alert('Brigadista atualizado com sucesso!');
+                }
+            }
+        });
+
+        // Inicializar
+        atualizarEstatisticas();
+        renderizarQuadro();
+    </script>
+</body>
+</html>
